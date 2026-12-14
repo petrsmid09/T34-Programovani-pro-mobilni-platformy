@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand colors (light theme): navy + gold, different from the BASIC app -->
+    <color name="brand_primary">#16294D</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_primary_container">#D8E2FF</color>
+    <color name="brand_on_primary_container">#001A41</color>
+    <color name="brand_accent">#A86E00</color>
+
+    <!-- Brand colors (dark theme) -->
+    <color name="brand_primary_dark">#AFC6FF</color>
+    <color name="brand_on_primary_dark">#0A2B5E</color>
+    <color name="brand_primary_container_dark">#26406F</color>
+    <color name="brand_on_primary_container_dark">#D8E2FF</color>
+    <color name="brand_accent_dark">#F0C060</color>
+
+    <!-- Chart: rise / fall of the rate -->
+    <color name="trend_up">#2E7D32</color>
+    <color name="trend_down">#C62828</color>
+    <color name="chart_line">#E0A526</color>
+
+    <!-- Launcher icon background -->
+    <color name="ic_launcher_background">#16294D</color>
+</resources>

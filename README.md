@@ -11,6 +11,7 @@ Each assignment lives in its own folder `ukol-xx` (as required for submission):
 | Folder | Assignment | Contents |
 |---|---|---|
 | `ukol-01` | #1 – BMI calculator | Android Studio project `BmiKalkulacka`, screenshots `image01…09.png`, `dokumentace-01.docx` |
+| `ukol-02` | #2 – Simple exchange office (3 versions) | Projects `SmenarnaBasic-1.x`, `SmenarnaBasic-2.x`, `SmenarnaTop-3.x`, screenshots `v1/v2/v3-imageNN.png`, `dokumentace-02-v1…v3.docx` |
 
 ## Build & test (ukol-01)
 

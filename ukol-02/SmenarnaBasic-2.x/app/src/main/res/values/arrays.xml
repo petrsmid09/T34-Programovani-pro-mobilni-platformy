@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spinner items: supported foreign currencies (order must match CurrencyConverter.Currency) -->
+    <string-array name="currencies">
+        <item>EUR</item>
+        <item>USD</item>
+        <item>GBP</item>
+        <item>PLN</item>
+    </string-array>
+
+    <!-- Human-readable names shown next to the code in the Spinner -->
+    <string-array name="currency_names">
+        <item>EUR – euro</item>
+        <item>USD – americký dolar</item>
+        <item>GBP – britská libra</item>
+        <item>PLN – polský zlotý</item>
+    </string-array>
+
+    <!-- Currency symbols shown in the result and in the header badge -->
+    <string-array name="currency_symbols">
+        <item>€</item>
+        <item>$</item>
+        <item>£</item>
+        <item>zł</item>
+    </string-array>
+</resources>

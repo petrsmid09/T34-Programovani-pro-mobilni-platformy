@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand colors (light theme): banknote green + gold accent -->
+    <color name="brand_primary">#1B6B3A</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_primary_container">#A6F4B5</color>
+    <color name="brand_on_primary_container">#00210C</color>
+    <color name="brand_accent">#B8860B</color>
+
+    <!-- Brand colors (dark theme) -->
+    <color name="brand_primary_dark">#8BD89B</color>
+    <color name="brand_on_primary_dark">#003918</color>
+    <color name="brand_primary_container_dark">#005226</color>
+    <color name="brand_on_primary_container_dark">#A6F4B5</color>
+    <color name="brand_accent_dark">#E9C46A</color>
+
+    <!-- Launcher icon background -->
+    <color name="ic_launcher_background">#1B6B3A</color>
+</resources>
