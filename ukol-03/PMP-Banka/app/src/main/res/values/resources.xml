@@ -1,0 +1,8 @@
+<resources>
+ <style name="BankTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+  <item name="android:fontFamily">sans</item><item name="android:colorAccent">#006953</item>
+  <item name="android:statusBarColor">#09483C</item><item name="android:navigationBarColor">#09483C</item>
+  <item name="android:windowBackground">#F4F7F2</item>
+ </style>
+ <string-array name="banks"><item>0100|Komerční banka</item><item>0300|ČSOB</item><item>0600|MONETA Money Bank</item><item>0800|Česká spořitelna</item><item>2010|Fio banka</item><item>2700|UniCredit Bank</item><item>3030|Air Bank</item><item>5500|Raiffeisenbank</item></string-array>
+</resources>
