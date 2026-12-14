@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <!-- Header: badge with the selected currency code, title, image buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvCode"
+                android:layout_width="@dimen/header_icon_size"
+                android:layout_height="@dimen/header_icon_size"
+                android:background="@drawable/bg_header_icon"
+                android:gravity="center"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                android:textStyle="bold"
+                tools:text="EUR" />
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:accessibilityHeading="true"
+                android:text="@string/title_main"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                tools:targetApi="28" />
+
+            <ImageButton
+                android:id="@+id/ibRefresh"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_refresh"
+                android:src="@drawable/ic_refresh"
+                app:tint="?attr/colorPrimary" />
+
+            <ImageButton
+                android:id="@+id/ibRates"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_open_rates"
+                android:src="@drawable/ic_show_chart"
+                app:tint="?attr/colorPrimary" />
+
+            <ImageButton
+                android:id="@+id/ibExit"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_exit"
+                android:src="@drawable/ic_exit_to_app"
+                app:tint="?attr/colorPrimary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvIntro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/intro_main"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+        <!-- State of the ČNB download: progress, validity date or error with retry -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textAppearance="?attr/textAppearanceLabelLarge"
+            android:textColor="?attr/colorSecondary"
+            tools:text="Kurzy ČNB platné pro 11. 12. 2026" />
+
+        <Button
+            android:id="@+id/btnRetry"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_retry"
+            android:visibility="gone"
+            app:icon="@drawable/ic_refresh" />
+
+        <!-- Amount: decimal number; digits also allows the Czech decimal comma -->
+        <TextView
+            android:id="@+id/tvAmountLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/field_spacing"
+            android:labelFor="@id/etAmount"
+            android:text="@string/label_amount"
+            android:textAppearance="?attr/textAppearanceLabelLarge" />
+
+        <EditText
+            android:id="@+id/etAmount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:digits="0123456789.,"
+            android:hint="@string/hint_amount"
+            android:imeOptions="actionDone"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal"
+            android:maxLength="12"
+            android:minHeight="48dp" />
+
+        <!-- Foreign currency: all currencies of the ČNB list -->
+        <TextView
+            android:id="@+id/tvCurrencyLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/field_spacing"
+            android:labelFor="@id/spCurrency"
+            android:text="@string/label_currency"
+            android:textAppearance="?attr/textAppearanceLabelLarge" />
+
+        <Spinner
+            android:id="@+id/spCurrency"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_spinner"
+            android:minHeight="48dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:spinnerMode="dropdown" />
+
+        <TextView
+            android:id="@+id/tvRate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            tools:text="Kurz ČNB: 1 EUR = 24,350 CZK" />
+
+        <!-- Direction: is the entered amount in CZK, or in the selected foreign currency? -->
+        <TextView
+            android:id="@+id/tvDirectionLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/field_spacing"
+            android:text="@string/label_direction"
+            android:textAppearance="?attr/textAppearanceLabelLarge" />
+
+        <RadioGroup
+            android:id="@+id/rgDirection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checkedButton="@+id/rbFromCzk"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbFromCzk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                tools:text="Prodej CZK (CZK → EUR)" />
+
+            <RadioButton
+                android:id="@+id/rbToCzk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                tools:text="Nákup CZK (EUR → CZK)" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btnConvert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/field_spacing"
+            android:text="@string/btn_convert"
+            app:icon="@drawable/ic_currency_exchange" />
+
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_spacing"
+            android:accessibilityLiveRegion="polite"
+            android:background="@drawable/bg_result"
+            android:freezesText="true"
+            android:gravity="center"
+            android:minHeight="100dp"
+            android:padding="20dp"
+            android:text="@string/result_placeholder"
+            android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+        <Button
+            android:id="@+id/btnOpenRates"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/field_spacing"
+            android:text="@string/btn_open_rates"
+            app:icon="@drawable/ic_show_chart" />
+    </LinearLayout>
+</ScrollView>

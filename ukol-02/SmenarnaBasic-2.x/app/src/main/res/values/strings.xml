@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Směnárna BASIC</string>
+
+    <!-- Main screen -->
+    <string name="title_main">Jednoduchá směnárna</string>
+    <string name="intro_main">Převod mezi českou korunou a vybranou cizí měnou podle pevných orientačních kurzů.</string>
+    <string name="rate_info">Kurz: 1 %1$s = %2$s CZK</string>
+    <string name="label_amount">Částka</string>
+    <string name="hint_amount">Zadejte částku</string>
+    <string name="label_currency">Cizí měna</string>
+    <string name="label_direction">Směr převodu</string>
+    <!-- Direction labels: %1$s = selected currency code -->
+    <string name="radio_from_czk">Prodej CZK (CZK → %1$s)</string>
+    <string name="radio_to_czk">Nákup CZK (%1$s → CZK)</string>
+    <string name="btn_convert">Spočítat převod</string>
+
+    <!-- Result -->
+    <string name="result_placeholder">Zadejte částku a stiskněte „Spočítat převod“.</string>
+    <string name="result_currency">%1$s = %2$s</string>
+    <string name="amount_czk">%1$s Kč</string>
+    <string name="amount_foreign">%1$s %2$s</string>
+
+    <!-- Errors -->
+    <string name="error_empty">Vyplňte částku!</string>
+    <string name="error_invalid">Zadejte platné číslo!</string>
+    <string name="error_not_positive">Částka musí být větší než 0!</string>
+    <string name="error_too_large">Částka je příliš velká!</string>
+
+    <!-- Accessibility -->
+    <string name="cd_currency_symbol">Symbol vybrané měny %1$s</string>
+</resources>

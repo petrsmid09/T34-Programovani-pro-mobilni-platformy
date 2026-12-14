@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">Směnárna TOP</string>
+
+    <!-- Main screen (converter) -->
+    <string name="title_main">Směnárna TOP</string>
+    <string name="intro_main">Převod mezi českou korunou a cizí měnou podle aktuálního kurzu České národní banky.</string>
+    <string name="rate_info">Kurz ČNB: %1$s %2$s = %3$s CZK</string>
+    <string name="rates_valid_for">Kurzy ČNB platné pro %1$s</string>
+    <string name="rates_loading">Načítám kurzy ČNB…</string>
+    <string name="label_amount">Částka</string>
+    <string name="hint_amount">Zadejte částku</string>
+    <string name="label_currency">Cizí měna</string>
+    <string name="label_direction">Směr převodu</string>
+    <!-- Direction labels: %1$s = selected currency code -->
+    <string name="radio_from_czk">Prodej CZK (CZK → %1$s)</string>
+    <string name="radio_to_czk">Nákup CZK (%1$s → CZK)</string>
+    <string name="btn_convert">Spočítat převod</string>
+    <string name="btn_open_rates">Kurzovní lístek a graf vývoje</string>
+
+    <!-- Spinner item: code – currency (country) -->
+    <string name="currency_item">%1$s – %2$s (%3$s)</string>
+
+    <!-- Result -->
+    <string name="result_placeholder">Zadejte částku a stiskněte „Spočítat převod“.</string>
+    <string name="result_currency">%1$s = %2$s</string>
+    <string name="amount_with_code">%1$s %2$s</string>
+    <string name="currency_czk">CZK</string>
+
+    <!-- Errors -->
+    <string name="error_empty">Vyplňte částku!</string>
+    <string name="error_invalid">Zadejte platné číslo!</string>
+    <string name="error_not_positive">Částka musí být větší než 0!</string>
+    <string name="error_too_large">Částka je příliš velká!</string>
+    <string name="error_rates_not_loaded">Kurzy ještě nejsou načtené.</string>
+    <string name="error_network">Kurzy ČNB se nepodařilo načíst. Zkontrolujte připojení k internetu a zkuste to znovu.</string>
+    <string name="btn_retry">Zkusit znovu</string>
+
+    <!-- Rates activity -->
+    <string name="title_rates">Kurzy ČNB</string>
+    <string name="tab_rates">Kurzovní lístek</string>
+    <string name="tab_chart">Graf vývoje</string>
+    <string name="rate_value">%1$s Kč</string>
+    <string name="rate_per">za %1$s %2$s</string>
+    <string name="country_currency">%1$s – %2$s</string>
+    <string name="rates_source">Zdroj: Česká národní banka, kurzy devizového trhu</string>
+
+    <!-- Chart -->
+    <string name="label_period">Období</string>
+    <string name="period_1m">1 měsíc</string>
+    <string name="period_3m">3 měsíce</string>
+    <string name="period_6m">6 měsíců</string>
+    <string name="chart_title">Vývoj kurzu %1$s (CZK za %2$s %1$s)</string>
+    <string name="chart_stats">Min. %1$s · Max. %2$s · Změna %3$s %%</string>
+    <string name="chart_loading">Načítám vývoj kurzu…</string>
+    <string name="chart_empty">Pro zvolené období nejsou k dispozici žádná data.</string>
+    <string name="chart_legend">%1$s/CZK</string>
+    <string name="chart_point">%1$s: %2$s Kč</string>
+    <string name="chart_hint">Klepnutím na graf zobrazíte kurz v daném dni.</string>
+
+    <!-- Accessibility (content descriptions of image buttons) -->
+    <string name="cd_currency_code">Vybraná měna %1$s</string>
+    <string name="cd_refresh">Znovu načíst kurzy</string>
+    <string name="cd_open_rates">Otevřít kurzovní lístek a graf</string>
+    <string name="cd_exit">Ukončit aplikaci</string>
+    <string name="cd_back">Zpět na převodník</string>
+</resources>
